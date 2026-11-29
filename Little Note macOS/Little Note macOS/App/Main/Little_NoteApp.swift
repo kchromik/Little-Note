@@ -5,13 +5,32 @@
 //  Created by Kevin Chromik on 01.08.23.
 //
 
+import AppKit
 import LittleBase
-import SwiftUI
 import SwiftData
-import MenuBarExtraAccess
+import SwiftUI
 
-class AppDelegate: NSObject, NSApplicationDelegate {
+@MainActor
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    private var notesPopover: NotesPopoverController?
+    private var syncMonitor: CloudKitSyncMonitor?
+
     func applicationDidFinishLaunching(_ notification: Notification) {
+        let schema = Schema([Note.self])
+        let configuration = ModelConfiguration(
+            schema: schema,
+            isStoredInMemoryOnly: false,
+            cloudKitDatabase: .automatic
+        )
+
+        do {
+            let container = try ModelContainer(for: schema, configurations: [configuration])
+            syncMonitor = CloudKitSyncMonitor(modelContainer: container)
+            notesPopover = NotesPopoverController(modelContainer: container)
+        } catch {
+            fatalError("Failed to create ModelContainer: \(error)")
+        }
+
         // Required for CloudKit push notifications that trigger iCloud sync
         NSApplication.shared.registerForRemoteNotifications()
     }
@@ -41,48 +60,11 @@ enum WindowSize: String, CaseIterable, Codable {
 
 @main
 struct Little_NoteApp: App {
-
     @NSApplicationDelegateAdaptor(AppDelegate.self) var delegate
-    @StateObject var hotKeyViewModel = HotKeyViewModel()
-    @AppStorage("windowSize") private var windowSizeRawValue: String = WindowSize.medium.rawValue
-
-    let modelContainer: ModelContainer
-    let syncMonitor: CloudKitSyncMonitor
-
-    init() {
-        let schema = Schema([Note.self])
-        let configuration = ModelConfiguration(
-            schema: schema,
-            isStoredInMemoryOnly: false,
-            cloudKitDatabase: .automatic
-        )
-
-        do {
-            let container = try ModelContainer(for: schema, configurations: [configuration])
-            self.modelContainer = container
-            self.syncMonitor = CloudKitSyncMonitor(modelContainer: container)
-        } catch {
-            fatalError("Failed to create ModelContainer: \(error)")
-        }
-
-        _hotKeyViewModel = StateObject(wrappedValue: HotKeyViewModel())
-        _windowSizeRawValue = AppStorage(wrappedValue: WindowSize.medium.rawValue, "windowSize")
-    }
-
-    var windowSize: WindowSize {
-        WindowSize(rawValue: windowSizeRawValue) ?? .medium
-    }
 
     var body: some Scene {
-        MenuBarExtra(
-            "Little Note", systemImage: "pencil.line")
-        {
-            NotesScreen(isMenuPresented: $hotKeyViewModel.isMenuPresented)
-                .frame(width: windowSize.dimensions.width, height: windowSize.dimensions.height)
-                .animation(.default, value: windowSize)
-                .modelContainer(modelContainer)
+        Settings {
+            SettingsView()
         }
-        .menuBarExtraStyle(.window)
-        .menuBarExtraAccess(isPresented: $hotKeyViewModel.isMenuPresented)
     }
 }

@@ -16,14 +16,13 @@
 		74ACEB492CBBBC2600AE95FB /* AnalyticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74ACEB3B2CBBBC2600AE95FB /* AnalyticsView.swift */; };
 		74ACEB4A2CBBBC2600AE95FB /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74ACEB3D2CBBBC2600AE95FB /* SettingsView.swift */; };
 		74ACEB4B2CBBBC2600AE95FB /* Little_NoteApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74ACEB362CBBBC2600AE95FB /* Little_NoteApp.swift */; };
-		74ACEB4C2CBBBC2600AE95FB /* HotKeyViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74ACEB352CBBBC2600AE95FB /* HotKeyViewModel.swift */; };
+		74ACEB4C2CBBBC2600AE95FB /* NotesPopoverController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74ACEB352CBBBC2600AE95FB /* NotesPopoverController.swift */; };
 		74ACEB4D2CBBBC2600AE95FB /* HoverButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74ACEB3C2CBBBC2600AE95FB /* HoverButton.swift */; };
 		74ACEB4E2CBBBC2600AE95FB /* SettingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74ACEB3F2CBBBC2600AE95FB /* SettingsViewModel.swift */; };
 		74ACEB4F2CBBBC2600AE95FB /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 74ACEB422CBBBC2600AE95FB /* Preview Assets.xcassets */; };
 		74ACEB502CBBBC2600AE95FB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 74ACEB442CBBBC2600AE95FB /* Assets.xcassets */; };
 		74ACEB522CBBBC5300AE95FB /* Little-Note-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 74ACEB512CBBBC5300AE95FB /* Little-Note-Info.plist */; };
 		74BF6B282B7FA80600DD8E9E /* HotKey in Frameworks */ = {isa = PBXBuildFile; productRef = 74BF6B272B7FA80600DD8E9E /* HotKey */; };
-		74BF6B302B7FC28C00DD8E9E /* MenuBarExtraAccess in Frameworks */ = {isa = PBXBuildFile; productRef = 74BF6B2F2B7FC28C00DD8E9E /* MenuBarExtraAccess */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -44,7 +43,7 @@
 		7420EDAF2DDEECAB001B6B1C /* WindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowController.swift; sourceTree = "<group>"; };
 		748B9CA42C6507FD007E8706 /* LittleBase.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = LittleBase.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		74AA83742CF9BBB800885D1A /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
-		74ACEB352CBBBC2600AE95FB /* HotKeyViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotKeyViewModel.swift; sourceTree = "<group>"; };
+		74ACEB352CBBBC2600AE95FB /* NotesPopoverController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotesPopoverController.swift; sourceTree = "<group>"; };
 		74ACEB362CBBBC2600AE95FB /* Little_NoteApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Little_NoteApp.swift; sourceTree = "<group>"; };
 		74ACEB382CBBBC2600AE95FB /* NotesScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotesScreen.swift; sourceTree = "<group>"; };
 		74ACEB392CBBBC2600AE95FB /* TextPad.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextPad.swift; sourceTree = "<group>"; };
@@ -65,7 +64,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				748B9CA52C6507FD007E8706 /* LittleBase.framework in Frameworks */,
-				74BF6B302B7FC28C00DD8E9E /* MenuBarExtraAccess in Frameworks */,
 				74BF6B282B7FA80600DD8E9E /* HotKey in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -84,7 +82,7 @@
 		74ACEB372CBBBC2600AE95FB /* Main */ = {
 			isa = PBXGroup;
 			children = (
-				74ACEB352CBBBC2600AE95FB /* HotKeyViewModel.swift */,
+				74ACEB352CBBBC2600AE95FB /* NotesPopoverController.swift */,
 				74ACEB362CBBBC2600AE95FB /* Little_NoteApp.swift */,
 			);
 			path = Main;
@@ -186,7 +184,6 @@
 			name = "Little Note";
 			packageProductDependencies = (
 				74BF6B272B7FA80600DD8E9E /* HotKey */,
-				74BF6B2F2B7FC28C00DD8E9E /* MenuBarExtraAccess */,
 			);
 			productName = "Little Note";
 			productReference = 74D4AA222A793EC400FE6D43 /* Little Note.app */;
@@ -219,7 +216,6 @@
 			mainGroup = 74D4AA192A793EC400FE6D43;
 			packageReferences = (
 				74BF6B262B7FA80600DD8E9E /* XCRemoteSwiftPackageReference "HotKey" */,
-				74BF6B2E2B7FC28C00DD8E9E /* XCRemoteSwiftPackageReference "MenuBarExtraAccess" */,
 			);
 			productRefGroup = 74D4AA232A793EC400FE6D43 /* Products */;
 			projectDirPath = "";
@@ -255,7 +251,7 @@
 				74ACEB4A2CBBBC2600AE95FB /* SettingsView.swift in Sources */,
 				7420EDB02DDEECAB001B6B1C /* WindowController.swift in Sources */,
 				74ACEB4B2CBBBC2600AE95FB /* Little_NoteApp.swift in Sources */,
-				74ACEB4C2CBBBC2600AE95FB /* HotKeyViewModel.swift in Sources */,
+				74ACEB4C2CBBBC2600AE95FB /* NotesPopoverController.swift in Sources */,
 				74ACEB4D2CBBBC2600AE95FB /* HoverButton.swift in Sources */,
 				74ACEB4E2CBBBC2600AE95FB /* SettingsViewModel.swift in Sources */,
 			);
@@ -489,14 +485,6 @@
 				kind = branch;
 			};
 		};
-		74BF6B2E2B7FC28C00DD8E9E /* XCRemoteSwiftPackageReference "MenuBarExtraAccess" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "git@github.com:orchetect/MenuBarExtraAccess.git";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 1.2.2;
-			};
-		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -504,11 +492,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 74BF6B262B7FA80600DD8E9E /* XCRemoteSwiftPackageReference "HotKey" */;
 			productName = HotKey;
-		};
-		74BF6B2F2B7FC28C00DD8E9E /* MenuBarExtraAccess */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 74BF6B2E2B7FC28C00DD8E9E /* XCRemoteSwiftPackageReference "MenuBarExtraAccess" */;
-			productName = MenuBarExtraAccess;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
